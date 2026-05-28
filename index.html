@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#075E54">
+<title>Totto Pets · F1 Compra Asistida · WhatsApp · WDB / 593IA</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%; min-height: 100vh; background: #f0f2f5;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    overflow-x: hidden; color: #111b21;
+  }
+
+  /* ============ PORTADA ============ */
+  .cover {
+    min-height: 100vh; padding: 32px 24px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: linear-gradient(160deg, #0d3a32 0%, #075E54 50%, #128C7E 100%);
+    text-align: center;
+  }
+  .cover.hidden { display: none; }
+  .cover-badge {
+    background: rgba(255,255,255,0.12); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 6px 14px; border-radius: 20px;
+    font-size: 11px; font-weight: 500; letter-spacing: 1px;
+    color: #25D366; margin-bottom: 20px;
+  }
+  .cover-icon {
+    width: 72px; height: 72px; border-radius: 18px;
+    background: rgba(255,255,255,0.95); display: flex;
+    align-items: center; justify-content: center;
+    font-size: 36px; margin-bottom: 18px;
+  }
+  .cover h1 {
+    font-size: 28px; font-weight: 700; line-height: 1.2;
+    margin-bottom: 10px; color: #fff;
+  }
+  .cover .subtitle {
+    font-size: 14px; color: rgba(255,255,255,0.85);
+    margin-bottom: 32px; max-width: 320px;
+  }
+  .cover-bullets {
+    background: rgba(255,255,255,0.08); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 16px; padding: 20px;
+    max-width: 380px; width: 100%; margin-bottom: 28px;
+  }
+  .bullet {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 10px 0; text-align: left;
+  }
+  .bullet:not(:last-child) {
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .bullet-icon {
+    flex-shrink: 0; width: 32px; height: 32px;
+    background: rgba(37,211,102,0.2); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .bullet-text strong {
+    display: block; font-size: 13px; color: #fff; margin-bottom: 2px;
+  }
+  .bullet-text span {
+    font-size: 12px; color: rgba(255,255,255,0.7);
+  }
+  .cover-cta {
+    background: #25D366; color: #0d3a32;
+    border: none; padding: 16px 40px; border-radius: 30px;
+    font-size: 16px; font-weight: 700;
+    cursor: pointer; box-shadow: 0 8px 24px rgba(37,211,102,0.4);
+    transition: transform 0.15s;
+  }
+  .cover-cta:active { transform: scale(0.96); }
+  .cover-footer {
+    margin-top: 32px; font-size: 11px;
+    color: rgba(255,255,255,0.5); line-height: 1.6;
+  }
+  .cover-footer strong { color: rgba(255,255,255,0.8); }
+
+  /* ============ APP CONTAINER ============ */
+  .app {
+    display: none; min-height: 100vh;
+    background: #f0f2f5;
+  }
+  .app.visible { display: grid; grid-template-rows: auto 1fr auto; }
+
+  /* HEADER WHATSAPP */
+  .wa-header {
+    background: #075E54; color: #fff;
+    padding: 10px 12px; display: flex; align-items: center; gap: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  }
+  .wa-back {
+    background: none; border: none; color: #fff;
+    font-size: 22px; padding: 4px 8px; cursor: pointer;
+  }
+  .wa-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: #fff; display: flex; align-items: center;
+    justify-content: center; font-weight: 700; color: #075E54;
+    font-size: 14px;
+  }
+  .wa-info { flex: 1; }
+  .wa-name {
+    font-size: 15px; font-weight: 500;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .wa-verified { color: #25D366; font-size: 13px; }
+  .wa-status { font-size: 11px; color: rgba(255,255,255,0.8); }
+  .wa-status .typing { color: #25D366; font-style: italic; }
+  .wa-icons { display: flex; gap: 16px; font-size: 18px; }
+
+  /* CHAT BODY */
+  .chat {
+    background-color: #efeae2;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(7,94,84,0.04) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(37,211,102,0.04) 0%, transparent 50%);
+    padding: 12px 8px; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 6px;
+    min-height: 0;
+  }
+
+  /* DAY SEPARATOR */
+  .day-sep {
+    align-self: center;
+    background: #ffffff; color: #54656f;
+    font-size: 11px; padding: 4px 10px; border-radius: 8px;
+    margin: 4px 0;
+    box-shadow: 0 1px 2px rgba(11,20,26,0.08);
+  }
+
+  /* BUBBLES */
+  .bubble {
+    max-width: 80%; padding: 6px 8px 8px 9px;
+    border-radius: 8px; font-size: 14px;
+    color: #111b21; word-wrap: break-word; position: relative;
+    animation: pop 0.3s ease-out;
+    box-shadow: 0 1px 1px rgba(11,20,26,0.08);
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .bubble.received {
+    align-self: flex-start; background: #ffffff;
+    border-radius: 0 8px 8px 8px;
+  }
+  .bubble.sent {
+    align-self: flex-end; background: #d9fdd3;
+    border-radius: 8px 0 8px 8px;
+    color: #111b21;
+  }
+  .bubble-time {
+    font-size: 10px; color: rgba(17,27,33,0.45);
+    margin-top: 2px; text-align: right;
+  }
+  .bubble.sent .bubble-time::after {
+    content: ' ✓✓'; color: #53bdeb;
+  }
+  .bubble strong { color: #111b21; font-weight: 600; }
+
+  /* VOICE NOTE */
+  .voice-note {
+    align-self: flex-end; background: #d9fdd3;
+    border-radius: 8px 0 8px 8px;
+    padding: 8px 10px; display: flex; align-items: center; gap: 10px;
+    max-width: 70%;
+    box-shadow: 0 1px 1px rgba(11,20,26,0.08);
+  }
+  .voice-play {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: #075E54; display: flex;
+    align-items: center; justify-content: center; font-size: 13px;
+    color: #fff;
+  }
+  .voice-wave {
+    display: flex; align-items: center; gap: 2px; flex: 1;
+  }
+  .voice-wave span {
+    width: 2px; background: #54656f; border-radius: 1px;
+  }
+  .voice-wave span:nth-child(1) { height: 6px; }
+  .voice-wave span:nth-child(2) { height: 12px; }
+  .voice-wave span:nth-child(3) { height: 8px; }
+  .voice-wave span:nth-child(4) { height: 16px; }
+  .voice-wave span:nth-child(5) { height: 10px; }
+  .voice-wave span:nth-child(6) { height: 14px; }
+  .voice-wave span:nth-child(7) { height: 6px; }
+  .voice-wave span:nth-child(8) { height: 12px; }
+  .voice-wave span:nth-child(9) { height: 8px; }
+  .voice-wave span:nth-child(10) { height: 16px; }
+  .voice-wave span:nth-child(11) { height: 10px; }
+  .voice-wave span:nth-child(12) { height: 6px; }
+  .voice-duration {
+    font-size: 11px; color: #54656f;
+  }
+
+  /* MEDIA CAROUSEL */
+  .carousel {
+    align-self: flex-start; max-width: 100%; width: 100%;
+    overflow-x: auto; scroll-snap-type: x mandatory;
+    display: flex; gap: 8px; padding: 4px 0;
+    -webkit-overflow-scrolling: touch;
+  }
+  .carousel::-webkit-scrollbar { display: none; }
+  .product-card {
+    flex: 0 0 200px; background: #ffffff;
+    border-radius: 8px; overflow: hidden;
+    scroll-snap-align: start;
+    border: 1px solid rgba(11,20,26,0.08);
+    box-shadow: 0 1px 2px rgba(11,20,26,0.08);
+  }
+  .product-card.featured {
+    border: 1.5px solid #25D366;
+    box-shadow: 0 0 0 2px rgba(37,211,102,0.15);
+  }
+  .product-img {
+    width: 100%; height: 130px;
+    background: linear-gradient(135deg, #f0f2f5 0%, #e4e7eb 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 56px; position: relative;
+  }
+  .featured-badge {
+    position: absolute; top: 6px; left: 6px;
+    background: #25D366; color: #ffffff;
+    font-size: 9px; font-weight: 700;
+    padding: 3px 8px; border-radius: 10px;
+    letter-spacing: 0.5px;
+  }
+  .product-info { padding: 8px 10px; }
+  .product-name {
+    font-size: 13px; font-weight: 600; color: #111b21;
+    margin-bottom: 2px;
+  }
+  .product-spec {
+    font-size: 11px; color: #54656f; margin-bottom: 6px;
+  }
+  .product-price {
+    font-size: 15px; font-weight: 700; color: #075E54;
+    margin-bottom: 6px;
+  }
+  .product-btn {
+    width: 100%; background: transparent;
+    border: 1px solid #25D366; color: #075E54;
+    padding: 6px; border-radius: 6px;
+    font-size: 11px; font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* REACTION */
+  .reaction-pop {
+    align-self: flex-end; font-size: 28px;
+    background: #ffffff; border-radius: 24px;
+    padding: 4px 10px; margin-top: -8px; margin-right: 12px;
+    box-shadow: 0 2px 6px rgba(11,20,26,0.15);
+    animation: reactionPop 0.5s ease-out;
+    border: 1px solid rgba(11,20,26,0.05);
+  }
+  @keyframes reactionPop {
+    0% { transform: scale(0); }
+    60% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+  }
+
+  /* LOCATION SHARED */
+  .location-bubble {
+    align-self: flex-end; background: #d9fdd3;
+    border-radius: 8px 0 8px 8px;
+    padding: 4px; max-width: 240px;
+    box-shadow: 0 1px 1px rgba(11,20,26,0.08);
+  }
+  .location-map {
+    height: 140px; background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+    border-radius: 6px; position: relative; overflow: hidden;
+  }
+  .location-map::before {
+    content: ''; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(0deg, transparent 49%, rgba(255,255,255,0.4) 50%, transparent 51%),
+      linear-gradient(90deg, transparent 49%, rgba(255,255,255,0.4) 50%, transparent 51%);
+    background-size: 24px 24px;
+  }
+  .location-pin {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -100%);
+    font-size: 32px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+  }
+  .location-info { padding: 6px 8px; }
+  .location-info strong {
+    display: block; font-size: 13px; color: #111b21;
+  }
+  .location-info span {
+    font-size: 11px; color: #54656f;
+  }
+
+  /* WHATSAPP FLOW MODAL */
+  .flow-trigger {
+    align-self: flex-start; background: #ffffff;
+    border-radius: 0 8px 8px 8px;
+    padding: 10px 12px; max-width: 80%;
+    border-left: 3px solid #25D366;
+    box-shadow: 0 1px 2px rgba(11,20,26,0.08);
+  }
+  .flow-trigger-title {
+    font-size: 13px; font-weight: 600; color: #111b21;
+    margin-bottom: 4px;
+  }
+  .flow-trigger-sub {
+    font-size: 12px; color: #54656f; margin-bottom: 10px;
+  }
+  .flow-trigger-btn {
+    width: 100%; background: transparent;
+    border: 1px solid #25D366; color: #075E54;
+    padding: 10px; border-radius: 8px;
+    font-size: 13px; font-weight: 600;
+    cursor: pointer; display: flex;
+    align-items: center; justify-content: center; gap: 6px;
+  }
+
+  .flow-modal {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.8);
+    z-index: 100; display: none; align-items: flex-end;
+    animation: fadeIn 0.2s;
+  }
+  .flow-modal.visible { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .flow-content {
+    background: #fff; color: #111;
+    width: 100%; max-height: 90vh; overflow-y: auto;
+    border-radius: 20px 20px 0 0;
+    animation: slideUp 0.3s ease-out;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+  .flow-header {
+    padding: 14px 20px; border-bottom: 1px solid #eee;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .flow-header strong { font-size: 15px; }
+  .flow-header small { display: block; font-size: 11px; color: #666; margin-top: 2px; }
+  .flow-close {
+    background: none; border: none; font-size: 22px;
+    cursor: pointer; color: #666;
+  }
+  .flow-body { padding: 16px 20px; }
+  .flow-field { margin-bottom: 14px; }
+  .flow-field label {
+    display: block; font-size: 12px; font-weight: 600;
+    color: #555; margin-bottom: 6px; text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .flow-field input, .flow-field .flow-value {
+    width: 100%; padding: 10px 12px;
+    border: 1px solid #ddd; border-radius: 8px;
+    font-size: 14px; color: #111;
+    background: #f8f8f8;
+  }
+  .flow-product {
+    display: flex; gap: 10px; padding: 10px;
+    background: #f0fdf4; border: 1px solid #25D366;
+    border-radius: 10px; margin-bottom: 14px;
+  }
+  .flow-product-img {
+    width: 50px; height: 50px; background: #d1fae5;
+    border-radius: 8px; display: flex; align-items: center;
+    justify-content: center; font-size: 28px;
+  }
+  .flow-product-info strong {
+    display: block; font-size: 14px; color: #111;
+  }
+  .flow-product-info span {
+    font-size: 12px; color: #555;
+  }
+  .flow-product-info .price {
+    font-size: 15px; font-weight: 700; color: #075E54;
+    margin-top: 2px; display: block;
+  }
+  .flow-payment-options {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;
+  }
+  .flow-payment-options label {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 10px 6px; border: 2px solid #ddd; border-radius: 8px;
+    cursor: pointer; transition: all 0.15s; text-transform: none;
+    letter-spacing: 0;
+  }
+  .flow-payment-options input { display: none; }
+  .flow-payment-options input:checked + .pay-label {
+    border-color: #25D366;
+  }
+  .flow-payment-options label:has(input:checked) {
+    border-color: #25D366; background: #f0fdf4;
+  }
+  .flow-payment-options .pay-icon { font-size: 22px; }
+  .flow-payment-options .pay-name { font-size: 11px; font-weight: 600; margin-top: 4px; }
+  .flow-submit {
+    width: 100%; background: #25D366; color: #fff;
+    border: none; padding: 14px; border-radius: 10px;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+    margin-top: 6px;
+  }
+
+  /* PAY BUTTON CTA */
+  .pay-cta {
+    align-self: stretch; background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+    color: #fff; padding: 14px 16px; border-radius: 12px;
+    text-align: center; font-size: 15px; font-weight: 700;
+    box-shadow: 0 4px 12px rgba(37,211,102,0.3);
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    cursor: pointer;
+  }
+  .pay-cta-amount { font-size: 18px; }
+
+  /* DOCUMENT MESSAGE */
+  .doc-bubble {
+    align-self: flex-start; background: #ffffff;
+    border-radius: 0 8px 8px 8px;
+    padding: 8px; max-width: 75%;
+    box-shadow: 0 1px 1px rgba(11,20,26,0.08);
+  }
+  .doc-card {
+    background: #f5f6f6; border-radius: 6px;
+    padding: 10px; display: flex; align-items: center; gap: 10px;
+    border: 1px solid rgba(11,20,26,0.05);
+  }
+  .doc-icon {
+    width: 38px; height: 38px; border-radius: 6px;
+    background: #fef2f2; color: #dc2626;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700;
+  }
+  .doc-icon.zip { background: #fef3c7; color: #b45309; }
+  .doc-info { flex: 1; min-width: 0; }
+  .doc-name {
+    font-size: 13px; font-weight: 500; color: #111b21;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .doc-meta { font-size: 11px; color: #54656f; }
+
+  /* HSM TEMPLATE */
+  .hsm-bubble {
+    align-self: flex-start; background: #ffffff;
+    border-radius: 0 8px 8px 8px;
+    padding: 0; max-width: 80%; overflow: hidden;
+    box-shadow: 0 1px 1px rgba(11,20,26,0.08);
+  }
+  .hsm-header {
+    background: linear-gradient(135deg, #075E54 0%, #128C7E 100%);
+    color: #fff; padding: 8px 12px;
+    font-size: 11px; font-weight: 600;
+    display: flex; align-items: center; gap: 6px;
+    letter-spacing: 0.5px;
+  }
+  .hsm-body {
+    padding: 10px 12px; font-size: 14px; color: #111b21;
+  }
+  .hsm-buttons {
+    border-top: 1px solid rgba(11,20,26,0.08);
+    display: flex; flex-direction: column;
+  }
+  .hsm-btn {
+    background: transparent; border: none;
+    color: #075E54; padding: 10px;
+    font-size: 13px; font-weight: 600;
+    cursor: pointer;
+    border-top: 1px solid rgba(11,20,26,0.05);
+  }
+  .hsm-btn:first-child { border-top: none; }
+
+  /* MAP TRACKING */
+  .tracking-map {
+    align-self: flex-start; max-width: 280px; width: 100%;
+    background: #ffffff; border-radius: 8px;
+    padding: 4px; margin-top: 4px;
+    box-shadow: 0 1px 1px rgba(11,20,26,0.08);
+  }
+  .tracking-canvas {
+    height: 180px; border-radius: 6px;
+    background:
+      radial-gradient(circle at 30% 70%, rgba(37,211,102,0.18), transparent 40%),
+      linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+    position: relative; overflow: hidden;
+  }
+  .tracking-canvas::before {
+    content: ''; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(0deg, transparent 49.5%, rgba(255,255,255,0.5) 50%, transparent 50.5%),
+      linear-gradient(90deg, transparent 49.5%, rgba(255,255,255,0.5) 50%, transparent 50.5%);
+    background-size: 30px 30px;
+  }
+  .tracking-route {
+    position: absolute; top: 50%; left: 15%; right: 25%;
+    height: 3px; background: #25D366;
+    transform-origin: left;
+    box-shadow: 0 0 8px #25D366;
+  }
+  .tracking-truck {
+    position: absolute; top: calc(50% - 14px); left: 50%;
+    font-size: 24px; animation: trackingMove 3s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 6px rgba(37,211,102,0.6));
+  }
+  @keyframes trackingMove {
+    from { left: 25%; }
+    to { left: 65%; }
+  }
+  .tracking-origin, .tracking-dest {
+    position: absolute; top: calc(50% - 6px);
+    width: 12px; height: 12px; border-radius: 50%;
+  }
+  .tracking-origin { left: 15%; background: #128C7E; border: 2px solid #fff; }
+  .tracking-dest { right: 25%; background: #FF6B35; border: 2px solid #fff; }
+  .tracking-label {
+    position: absolute; bottom: 8px; left: 8px; right: 8px;
+    background: rgba(7,94,84,0.92); color: #fff;
+    padding: 4px 8px; border-radius: 4px;
+    font-size: 11px; backdrop-filter: blur(6px);
+  }
+
+  /* CHAT INPUT (decorativo, no funcional) */
+  .wa-input {
+    background: #f0f2f5; padding: 8px 10px;
+    display: flex; gap: 8px; align-items: center;
+    border-top: 1px solid rgba(11,20,26,0.08);
+  }
+  .wa-input-field {
+    flex: 1; background: #ffffff; border-radius: 24px;
+    padding: 10px 14px; color: #54656f;
+    font-size: 13px;
+  }
+  .wa-mic {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: #25D366; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  /* ============ CONTEXTO JELOU PANEL ============ */
+  .context-panel {
+    position: fixed; right: 12px; top: 70px;
+    width: 280px; max-width: 32vw;
+    background: #ffffff;
+    border: 1px solid rgba(7,94,84,0.2);
+    border-radius: 14px; padding: 14px;
+    box-shadow: 0 8px 24px rgba(11,20,26,0.12);
+    z-index: 50;
+    max-height: calc(100vh - 200px);
+    overflow-y: auto;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .context-panel.collapsed {
+    opacity: 0; transform: translateX(110%);
+    pointer-events: none;
+  }
+  .context-toggle {
+    position: fixed; right: 12px; top: 70px;
+    background: #25D366; color: #ffffff;
+    width: 44px; height: 44px; border-radius: 50%;
+    display: none; align-items: center; justify-content: center;
+    font-size: 20px; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(37,211,102,0.4);
+    z-index: 49; border: none;
+  }
+  .context-toggle.visible { display: flex; }
+  .context-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(7,94,84,0.15);
+    padding-bottom: 8px;
+  }
+  .context-header-text {
+    font-size: 11px; color: #075E54; font-weight: 700;
+    letter-spacing: 1.5px;
+  }
+  .context-close {
+    background: none; border: none; color: #54656f;
+    cursor: pointer; font-size: 18px; line-height: 1;
+  }
+  .context-step {
+    font-size: 11px; color: #54656f;
+    margin-bottom: 4px; letter-spacing: 0.5px;
+  }
+  .context-title {
+    font-size: 14px; color: #111b21; font-weight: 600;
+    margin-bottom: 10px; line-height: 1.3;
+  }
+  .context-item {
+    display: flex; align-items: flex-start; gap: 8px;
+    padding: 7px 0; font-size: 12px; color: #3b4a54;
+    line-height: 1.4;
+  }
+  .context-item:not(:last-child) {
+    border-bottom: 1px solid rgba(11,20,26,0.05);
+  }
+  .context-check {
+    flex-shrink: 0; color: #128C7E; font-weight: 700;
+    margin-top: 1px;
+  }
+  .context-item.wdb {
+    background: linear-gradient(90deg, rgba(255,193,7,0.18) 0%, rgba(255,193,7,0.05) 100%);
+    border-left: 3px solid #f59e0b; padding-left: 8px;
+    margin: 4px -8px;
+    color: #1f2937;
+  }
+  .context-item.wdb .context-check { color: #b45309; }
+  .context-item strong { color: #111b21; }
+
+  /* ============ CONTROL BAR ============ */
+  .control-bar {
+    background: #f0f2f5; padding: 10px 12px;
+    display: flex; gap: 8px; align-items: center;
+    border-top: 1px solid rgba(11,20,26,0.08);
+  }
+  .control-restart {
+    background: #ffffff; color: #075E54;
+    border: 1px solid rgba(7,94,84,0.25);
+    padding: 10px 14px; border-radius: 8px;
+    font-size: 12px; cursor: pointer; font-weight: 600;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .control-restart:hover { background: #f5f6f6; }
+  .control-next {
+    flex: 1; background: #25D366; color: #ffffff;
+    border: none; padding: 12px;
+    border-radius: 8px; font-size: 14px; font-weight: 700;
+    cursor: pointer; display: flex;
+    align-items: center; justify-content: center; gap: 6px;
+    box-shadow: 0 2px 6px rgba(37,211,102,0.3);
+  }
+  .control-next:disabled {
+    background: #b9e6c8; cursor: default;
+    box-shadow: none; color: #ffffff;
+  }
+  .step-indicator {
+    display: flex; gap: 4px; margin-right: 6px;
+  }
+  .step-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(11,20,26,0.15);
+  }
+  .step-dot.active { background: #25D366; }
+  .step-dot.done { background: #128C7E; }
+
+  /* FOOTER BRAND */
+  .brand-footer {
+    background: #ffffff; color: #54656f;
+    padding: 8px 12px; text-align: center;
+    font-size: 10px; line-height: 1.5;
+    border-top: 1px solid rgba(11,20,26,0.06);
+  }
+  .brand-footer strong { color: #075E54; }
+
+  /* RESPONSIVE: in pitch mode show context panel beside chat */
+  @media (max-width: 900px) {
+    .context-panel { width: calc(100vw - 24px); max-width: 360px; top: 60px; right: 12px; }
+  }
+  @media (max-width: 600px) {
+    .context-panel {
+      position: fixed; top: auto; bottom: 70px; right: 8px; left: 8px;
+      width: auto; max-width: none; max-height: 50vh;
+    }
+    .context-toggle { right: 12px; bottom: 80px; top: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ PORTADA ============ -->
+<div class="cover" id="cover">
+  <div class="cover-badge">WDB / 593IA · JELOU PLATFORM</div>
+  <div class="cover-icon">🐾</div>
+  <h1>Totto Pets</h1>
+  <div class="subtitle">F1 · Compra asistida 100% por WhatsApp<br>Demo conversacional con IA transaccional</div>
+
+  <div class="cover-bullets">
+    <div class="bullet">
+      <div class="bullet-icon">🤖</div>
+      <div class="bullet-text">
+        <strong>Agente IA transaccional</strong>
+        <span>Entiende, recomienda, cobra y despacha</span>
+      </div>
+    </div>
+    <div class="bullet">
+      <div class="bullet-icon">🛒</div>
+      <div class="bullet-text">
+        <strong>Catálogo Jelou Shop</strong>
+        <span>327 SKUs Totto Pets sincronizados con VTEX</span>
+      </div>
+    </div>
+    <div class="bullet">
+      <div class="bullet-icon">💳</div>
+      <div class="bullet-text">
+        <strong>Pago in-chat</strong>
+        <span>PayPhone · DeUna · Datafast nativo Jelou</span>
+      </div>
+    </div>
+    <div class="bullet">
+      <div class="bullet-icon">🚚</div>
+      <div class="bullet-text">
+        <strong>Laar Courier integrado</strong>
+        <span>Activo WDB · cobertura nacional · tracking real</span>
+      </div>
+    </div>
+  </div>
+
+  <button class="cover-cta" onclick="startDemo()">Iniciar demo ▶</button>
+
+  <div class="cover-footer">
+    <strong>Juan Carlos Páez</strong> · WDB / 593IA<br>
+    JELOU Platform Partner · Mayo 2026
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div class="app" id="app">
+
+  <!-- WhatsApp Header -->
+  <header class="wa-header">
+    <button class="wa-back" onclick="backToCover()">←</button>
+    <div class="wa-avatar">TP</div>
+    <div class="wa-info">
+      <div class="wa-name">Totto Pets <span class="wa-verified">✓</span></div>
+      <div class="wa-status" id="waStatus">en línea</div>
+    </div>
+    <div class="wa-icons">
+      <span>📞</span>
+      <span>⋮</span>
+    </div>
+  </header>
+
+  <!-- Chat Body -->
+  <main class="chat" id="chat">
+    <div class="day-sep">Hoy</div>
+  </main>
+
+  <!-- Decorative input -->
+  <div class="wa-input">
+    <span style="color:#8696a0;font-size:20px">😀</span>
+    <div class="wa-input-field">Mensaje</div>
+    <span style="color:#8696a0;font-size:20px">📎</span>
+    <div class="wa-mic">🎤</div>
+  </div>
+
+  <!-- Control bar -->
+  <div class="control-bar">
+    <div class="step-indicator" id="stepIndicator"></div>
+    <button class="control-restart" onclick="reset()">↺</button>
+    <button class="control-next" id="nextBtn" onclick="nextStep()">
+      <span id="nextLabel">▶ Siguiente paso</span>
+    </button>
+  </div>
+
+  <!-- Brand footer -->
+  <div class="brand-footer">
+    <strong>WDB / 593IA</strong> · JELOU Platform Partner · Juan Carlos Páez
+  </div>
+
+</div>
+
+<!-- ============ CONTEXTO JELOU PANEL ============ -->
+<div class="context-panel collapsed" id="contextPanel">
+  <div class="context-header">
+    <span class="context-header-text">⚡ CONTEXTO JELOU</span>
+    <button class="context-close" onclick="toggleContext()">−</button>
+  </div>
+  <div class="context-step" id="ctxStep">Paso 0</div>
+  <div class="context-title" id="ctxTitle">Esperando inicio</div>
+  <div id="ctxItems"></div>
+</div>
+<button class="context-toggle visible" id="contextToggle" onclick="toggleContext()" title="Mostrar Contexto Jelou">⚡</button>
+
+<!-- ============ WHATSAPP FLOW MODAL ============ -->
+<div class="flow-modal" id="flowModal">
+  <div class="flow-content">
+    <div class="flow-header">
+      <div>
+        <strong>Confirmar pedido</strong>
+        <small>🔒 Gestionado por Totto Pets · WhatsApp Flow</small>
+      </div>
+      <button class="flow-close" onclick="closeFlow()">✕</button>
+    </div>
+    <div class="flow-body">
+      <div class="flow-product">
+        <div class="flow-product-img">🦮</div>
+        <div class="flow-product-info">
+          <strong>Arnés Meraki 222</strong>
+          <span>Talla L · Negro estampado</span>
+          <span class="price">$45.00</span>
+        </div>
+      </div>
+
+      <div class="flow-field">
+        <label>Cantidad</label>
+        <div class="flow-value">1 unidad</div>
+      </div>
+
+      <div class="flow-field">
+        <label>Entrega en</label>
+        <div class="flow-value">Urb. La Joya, Etapa Diamante, Mz 5 V 12 · Samborondón</div>
+      </div>
+
+      <div class="flow-field">
+        <label>Teléfono</label>
+        <div class="flow-value">+593 99 482 3344</div>
+      </div>
+
+      <div class="flow-field">
+        <label>Método de pago</label>
+        <div class="flow-payment-options">
+          <label>
+            <input type="radio" name="pay" checked>
+            <div class="pay-icon">📱</div>
+            <div class="pay-name">PayPhone</div>
+          </label>
+          <label>
+            <input type="radio" name="pay">
+            <div class="pay-icon">💚</div>
+            <div class="pay-name">DeUna</div>
+          </label>
+          <label>
+            <input type="radio" name="pay">
+            <div class="pay-icon">💳</div>
+            <div class="pay-name">Datafast</div>
+          </label>
+        </div>
+      </div>
+
+      <button class="flow-submit" onclick="submitFlow()">Continuar al pago →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// STATE
+// ============================================================
+let currentStep = 0;
+const TOTAL_STEPS = 7;
+
+const steps = [
+  // STEP 1: VOICE NOTE INPUT
+  {
+    label: 'Paso 1 · Entrada por voz',
+    title: 'Voz convertida en intención de compra',
+    items: [
+      { check: '✓', html: '<strong>Voice-to-text con IA nativa</strong> de Brain OS' },
+      { check: '✓', html: 'Extracción de entidades: <strong>raza, peso, comportamiento</strong>' },
+      { check: '✓', html: 'Sin reescribir nada — el cliente habló y compra inicia' }
+    ],
+    actions: [
+      { delay: 0, type: 'time', value: '14:32' },
+      { delay: 200, type: 'received', text: '¡Hola! 🐾 Soy el asistente de Totto Pets. Te ayudo a encontrar lo que tu mascota necesita.', time: '14:32' },
+      { delay: 1400, type: 'typing' },
+      { delay: 600, type: 'voice', duration: '0:08' },
+      { delay: 800, type: 'received-typing' },
+      { delay: 1200, type: 'received', text: 'Te entendí 🎯: <em>"busco arnés para mi golden retriever de 28 kilos, le gusta jalar mucho"</em>. Un momentito que reviso las opciones perfectas para él 🐕', time: '14:33' }
+    ]
+  },
+
+  // STEP 2: MEDIA CAROUSEL
+  {
+    label: 'Paso 2 · Recomendación IA',
+    title: 'Media Carousel sin Meta Catalog',
+    items: [
+      { check: '✓', html: '<strong>Media Carousels API 2026</strong> · 3 productos horizontales' },
+      { check: '✓', html: 'Catálogo desde <strong>Jelou Shop</strong> sincronizado con VTEX' },
+      { check: '✓', html: 'Stock validado en vivo · solo SKUs disponibles' },
+      { check: '✓', html: 'IA pondera comportamiento → marca Meraki como <strong>recomendado</strong>' }
+    ],
+    actions: [
+      { delay: 300, type: 'received-typing' },
+      { delay: 900, type: 'received', text: 'Para un golden de 28 kg te sugiero <strong>talla L</strong>. Y como te gusta jalar 😅, mira estas 3 opciones:', time: '14:33' },
+      { delay: 500, type: 'carousel' },
+      { delay: 800, type: 'received', text: 'Te recomiendo el <strong>Meraki 222</strong> porque tiene sistema anti-tirón con acolchado en el pecho. ¿Cuál te gusta? 👀', time: '14:34' }
+    ]
+  },
+
+  // STEP 3: MEMORY + REACTION
+  {
+    label: 'Paso 3 · Reacción + memoria',
+    title: 'Jelou reconoce al cliente recurrente',
+    items: [
+      { check: '✓', html: '<strong>Reaction emoji</strong> detectada como intent de compra' },
+      { check: '✓', html: '<strong>Memoria Brain OS</strong> reconoce a María por número de WA' },
+      { check: '✓', html: 'Recupera compra anterior · pre-llena datos automáticamente' },
+      { check: '✓', html: 'IA con <strong>objetivo claro</strong> · cumple política Meta 2026' }
+    ],
+    actions: [
+      { delay: 200, type: 'reaction', emoji: '❤️' },
+      { delay: 800, type: 'received-typing' },
+      { delay: 1400, type: 'received', text: '<strong>¡María Fernanda!</strong> 💚 Qué gusto verte por aquí de nuevo. Veo que ya nos compraste la <strong>Mochila Tabaco Trip</strong> en marzo 🎒<br><br>Te confirmo: <strong>Arnés Meraki 222 · Talla L · Negro estampado · $45.00</strong>. ¿Lo envío a la dirección de Samborondón donde te llegó la mochila?', time: '14:34' }
+    ]
+  },
+
+  // STEP 4: LOCATION + WHATSAPP FLOW
+  {
+    label: 'Paso 4 · Ubicación + Flow',
+    title: 'WhatsApp Flow nativo de checkout',
+    items: [
+      { check: '✓', html: '<strong>WhatsApp Flow nativo</strong> · formulario in-chat, sin WebView externa' },
+      { check: '✓', html: '<strong>Location sharing</strong> integrado · geocoding para cotización exacta' },
+      { check: '✓', html: 'Datos pre-llenados de <strong>Brain OS Memory</strong>' },
+      { check: '✓', html: '3 métodos de pago Ecuador disponibles' }
+    ],
+    actions: [
+      { delay: 200, type: 'sent', text: 'Sí pero mejor te paso mi ubicación actual 📍', time: '14:35' },
+      { delay: 800, type: 'location' },
+      { delay: 1000, type: 'received-typing' },
+      { delay: 1200, type: 'received', text: '✅ Perfecto, recibo en esa dirección. Te abro el formulario de pedido para confirmar todo 👇', time: '14:35' },
+      { delay: 500, type: 'flow-trigger' }
+    ]
+  },
+
+  // STEP 5: PAYMENT
+  {
+    label: 'Paso 5 · Pago in-chat',
+    title: 'PayPhone nativo sin salir del chat',
+    items: [
+      { check: '✓', html: '<strong>PayPhone nativo Jelou</strong> · pago in-chat, sin redirect' },
+      { check: '✓', html: '<strong>Tokenización</strong> automática para próxima compra (one-click)' },
+      { check: '✓', html: 'Envío Laar <strong>gratis</strong> a Samborondón (zona cobertura)' },
+      { check: '✓', html: 'Confirmación de aprobación instantánea' }
+    ],
+    actions: [
+      { delay: 200, type: 'received', text: '<strong>Resumen final</strong> 📋<br>Arnés Meraki 222 · Talla L · $45.00<br>Envío Laar Samborondón: <strong>GRATIS</strong> 🎉<br><br><strong>Total: $45.00</strong>', time: '14:36' },
+      { delay: 600, type: 'pay-cta' },
+      { delay: 1500, type: 'received-typing' },
+      { delay: 1800, type: 'received', text: '✅ <strong>Pago aprobado</strong><br>Ref: PHN-882341<br>Método: PayPhone •••• 6411', time: '14:36' }
+    ]
+  },
+
+  // STEP 6: FACTURA + LAAR (EL MOMENTO WDB)
+  {
+    label: 'Paso 6 · Factura + Laar',
+    title: 'Activos WDB en acción',
+    items: [
+      { check: '✓', html: '<strong>Contifico</strong> emite factura electrónica SRI · PDF directo al chat' },
+      { check: '⭐', html: '<strong>Laar Courier · Integración WDB / 593IA</strong>', wdb: true },
+      { check: '✓', html: 'Recolección end-to-end · <strong>cobertura nacional completa</strong>', wdb: true },
+      { check: '✓', html: 'No es promesa · es <strong>activo vivo de WDB</strong> · cliente actual', wdb: true },
+      { check: '✓', html: 'BSUID 2026 vinculado a María para próximas interacciones' }
+    ],
+    actions: [
+      { delay: 300, type: 'received-typing' },
+      { delay: 900, type: 'received', text: '🎉 ¡Listo María! Te paso los documentos:', time: '14:37' },
+      { delay: 700, type: 'document', name: 'Factura_001-001-000234521.pdf', meta: '142 KB · Contifico · SRI autorizado', icon: '📄', kind: 'pdf' },
+      { delay: 800, type: 'document', name: 'Guia_LAR-EC-887234.pdf', meta: '98 KB · Laar Courier · Recolección hoy', icon: '📦', kind: 'zip' },
+      { delay: 700, type: 'received', text: 'Tu pedido sale hoy desde nuestra bodega Norte 🏭. Te aviso por aquí cuando esté en ruta y cuando llegue 🐕', time: '14:37' }
+    ]
+  },
+
+  // STEP 7: HSM TRACKING + RECOMPRA
+  {
+    label: 'Paso 7 · HSM proactivos',
+    title: 'Postventa automática y recompra',
+    items: [
+      { check: '✓', html: '<strong>HSM Templates aprobados</strong> por Meta · mensajes proactivos legales' },
+      { check: '✓', html: 'Tracking en tiempo real desde <strong>Laar Courier</strong> (integración WDB)' },
+      { check: '✓', html: 'Postventa automática → reseña → <strong>recompra</strong>' },
+      { check: '✓', html: 'Recordatorio talla siguiente cuando crezca el cachorro' }
+    ],
+    actions: [
+      { delay: 200, type: 'day', text: '2 días después · 11:42' },
+      { delay: 500, type: 'hsm', label: '📦 HSM · Notificación de envío', body: '<strong>María, tu pedido Totto Pets va en ruta</strong> 🚚<br>Llega hoy entre 2:00 PM y 5:00 PM. Tu repartidor: Carlos R.', buttons: ['📍 Ver tracking en vivo', '💬 Contactar repartidor'] },
+      { delay: 700, type: 'tracking-map' },
+      { delay: 600, type: 'day', text: '1 día después · 19:15' },
+      { delay: 500, type: 'hsm', label: '💚 HSM · Postventa', body: '<strong>¿Cómo le quedó el Meraki a tu golden?</strong> 🐕<br>Cuéntanos con una nota de voz o foto. Y recuerda: cuando crezca un poco más, te aviso para la talla XL 😉', buttons: ['⭐ Calificar compra', '📸 Enviar foto', '🛒 Ver más productos'] }
+    ]
+  }
+];
+
+// ============================================================
+// RENDERING ENGINE
+// ============================================================
+const chat = document.getElementById('chat');
+const ctxStep = document.getElementById('ctxStep');
+const ctxTitle = document.getElementById('ctxTitle');
+const ctxItems = document.getElementById('ctxItems');
+const stepIndicator = document.getElementById('stepIndicator');
+const nextBtn = document.getElementById('nextBtn');
+const nextLabel = document.getElementById('nextLabel');
+const waStatus = document.getElementById('waStatus');
+
+function renderStepIndicator() {
+  stepIndicator.innerHTML = '';
+  for (let i = 0; i < TOTAL_STEPS; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'step-dot';
+    if (i < currentStep) dot.classList.add('done');
+    if (i === currentStep - 1) dot.classList.add('active');
+    stepIndicator.appendChild(dot);
+  }
+}
+
+function renderContext(step) {
+  ctxStep.textContent = step.label;
+  ctxTitle.textContent = step.title;
+  ctxItems.innerHTML = '';
+  step.items.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'context-item' + (item.wdb ? ' wdb' : '');
+    div.innerHTML = `<span class="context-check">${item.check}</span><span>${item.html}</span>`;
+    ctxItems.appendChild(div);
+  });
+}
+
+function addBubble(text, type, time) {
+  const div = document.createElement('div');
+  div.className = 'bubble ' + (type === 'sent' ? 'sent' : 'received');
+  div.innerHTML = text + (time ? `<div class="bubble-time">${time}</div>` : '');
+  chat.appendChild(div);
+  scrollChat();
+}
+
+function addVoiceNote(duration) {
+  const div = document.createElement('div');
+  div.className = 'voice-note';
+  div.innerHTML = `
+    <div class="voice-play">▶</div>
+    <div class="voice-wave">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="voice-duration">${duration}</div>
+  `;
+  chat.appendChild(div);
+  scrollChat();
+}
+
+function addCarousel() {
+  const div = document.createElement('div');
+  div.className = 'carousel';
+  div.innerHTML = `
+    <div class="product-card featured">
+      <div class="product-img">
+        🦮
+        <div class="featured-badge">⭐ IA RECOMIENDA</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Arnés Meraki 222</div>
+        <div class="product-spec">Talla L · Anti-tirón</div>
+        <div class="product-price">$45.00</div>
+        <button class="product-btn">Ver detalle</button>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🐕</div>
+      <div class="product-info">
+        <div class="product-name">Arnés Mylu</div>
+        <div class="product-spec">Talla L · Clásico</div>
+        <div class="product-price">$32.00</div>
+        <button class="product-btn">Ver detalle</button>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🐾</div>
+      <div class="product-info">
+        <div class="product-name">Arnés Ride Trek</div>
+        <div class="product-spec">Talla L · Reflectivo</div>
+        <div class="product-price">$38.00</div>
+        <button class="product-btn">Ver detalle</button>
+      </div>
+    </div>
+  `;
+  chat.appendChild(div);
+  scrollChat();
+}
+
+function addReaction(emoji) {
+  const div = document.createElement('div');
+  div.className = 'reaction-pop';
+  div.textContent = emoji;
+  chat.appendChild(div);
+  scrollChat();
+}
+
+function addLocation() {
+  const div = document.createElement('div');
+  div.className = 'location-bubble';
+  div.innerHTML = `
+    <div class="location-map">
+      <div class="location-pin">📍</div>
+    </div>
+    <div class="location-info">
+      <strong>Ubicación actual</strong>
+      <span>Urb. La Joya · Samborondón</span>
+    </div>
+  `;
+  chat.appendChild(div);
+  scrollChat();
+}
+
+function addFlowTrigger() {
+  const div = document.createElement('div');
+  div.className = 'flow-trigger';
+  div.innerHTML = `
+    <div class="flow-trigger-title">📋 Confirmar pedido</div>
+    <div class="flow-trigger-sub">Revisa los datos antes de pagar</div>
+    <button class="flow-trigger-btn" onclick="openFlow()">Continuar →</button>
+  `;
+  chat.appendChild(div);
+  scrollChat();
+}
+
+function addPayCTA() {
+  const div = document.createElement('div');
+  div.className = 'pay-cta';
+  div.innerHTML = `💳 Pagar <span class="pay-cta-amount">$45.00</span> con PayPhone`;
+  chat.appendChild(div);
+  scrollChat();
+}
+
+function addDocument(name, meta, kind) {
+  const div = document.createElement('div');
+  div.className = 'doc-bubble';
+  div.innerHTML = `
+    <div class="doc-card">
+      <div class="doc-icon ${kind === 'zip' ? 'zip' : ''}">${kind === 'zip' ? 'LAR' : 'PDF'}</div>
+      <div class="doc-info">
+        <div class="doc-name">${name}</div>
+        <div class="doc-meta">${meta}</div>
+      </div>
+    </div>
+  `;
+  chat.appendChild(div);
+  scrollChat();
+}
+
+function addHSM(label, body, buttons) {
+  const div = document.createElement('div');
+  div.className = 'hsm-bubble';
+  let btns = buttons.map(b => `<button class="hsm-btn">${b}</button>`).join('');
+  div.innerHTML = `
+    <div class="hsm-header">${label}</div>
+    <div class="hsm-body">${body}</div>
+    <div class="hsm-buttons">${btns}</div>
+  `;
+  chat.appendChild(div);
+  scrollChat();
+}
+
+function addTrackingMap() {
+  const div = document.createElement('div');
+  div.className = 'tracking-map';
+  div.innerHTML = `
+    <div class="tracking-canvas">
+      <div class="tracking-route"></div>
+      <div class="tracking-origin"></div>
+      <div class="tracking-dest"></div>
+      <div class="tracking-truck">🚚</div>
+      <div class="tracking-label">Laar Courier · ETA 2:45 PM · ruta normal</div>
+    </div>
+  `;
+  chat.appendChild(div);
+  scrollChat();
+}
+
+function addDaySep(text) {
+  const div = document.createElement('div');
+  div.className = 'day-sep';
+  div.textContent = text;
+  chat.appendChild(div);
+  scrollChat();
+}
+
+function setStatus(text, typing) {
+  waStatus.innerHTML = typing ? `<span class="typing">${text}</span>` : text;
+}
+
+function scrollChat() {
+  setTimeout(() => { chat.scrollTop = chat.scrollHeight; }, 50);
+}
+
+// ============================================================
+// STEP EXECUTION
+// ============================================================
+let isAnimating = false;
+
+async function runStep(stepIdx) {
+  if (isAnimating || stepIdx >= TOTAL_STEPS) return;
+  isAnimating = true;
+  nextBtn.disabled = true;
+  nextLabel.textContent = '... ejecutando';
+
+  const step = steps[stepIdx];
+  renderContext(step);
+
+  for (const action of step.actions) {
+    await sleep(action.delay);
+    switch (action.type) {
+      case 'time':
+        // separator for time, optional
+        break;
+      case 'received':
+        setStatus('en línea');
+        addBubble(action.text, 'received', action.time);
+        break;
+      case 'sent':
+        addBubble(action.text, 'sent', action.time);
+        break;
+      case 'typing':
+        setStatus('María Fernanda escribiendo...', true);
+        break;
+      case 'received-typing':
+        setStatus('escribiendo...', true);
+        break;
+      case 'voice':
+        setStatus('en línea');
+        addVoiceNote(action.duration);
+        break;
+      case 'carousel':
+        addCarousel();
+        break;
+      case 'reaction':
+        addReaction(action.emoji);
+        break;
+      case 'location':
+        addLocation();
+        break;
+      case 'flow-trigger':
+        addFlowTrigger();
+        break;
+      case 'pay-cta':
+        addPayCTA();
+        break;
+      case 'document':
+        addDocument(action.name, action.meta, action.kind);
+        break;
+      case 'hsm':
+        addHSM(action.label, action.body, action.buttons);
+        break;
+      case 'tracking-map':
+        addTrackingMap();
+        break;
+      case 'day':
+        addDaySep(action.text);
+        break;
+    }
+  }
+
+  setStatus('en línea');
+  isAnimating = false;
+  nextBtn.disabled = false;
+
+  if (stepIdx + 1 >= TOTAL_STEPS) {
+    nextLabel.textContent = '🎉 Demo completo';
+    nextBtn.disabled = true;
+  } else {
+    nextLabel.textContent = '▶ Siguiente paso';
+  }
+}
+
+function nextStep() {
+  if (currentStep >= TOTAL_STEPS) return;
+  runStep(currentStep);
+  currentStep++;
+  renderStepIndicator();
+}
+
+function sleep(ms) {
+  return new Promise(r => setTimeout(r, ms));
+}
+
+// ============================================================
+// CONTROL
+// ============================================================
+function startDemo() {
+  document.getElementById('cover').classList.add('hidden');
+  document.getElementById('app').classList.add('visible');
+  resetDemoState();
+}
+
+function resetDemoState() {
+  // Limpia el estado del demo sin sacar al usuario a la portada
+  currentStep = 0;
+  isAnimating = false;
+  closeFlow();
+  chat.innerHTML = '<div class="day-sep">Hoy</div>';
+  renderStepIndicator();
+  ctxStep.textContent = 'Listo para arrancar';
+  ctxTitle.textContent = 'Pulsa ▶ Siguiente paso';
+  ctxItems.innerHTML = '<div class="context-item"><span class="context-check">→</span><span>El demo avanza con tu ritmo. Cada paso muestra una bondad 2026 de WhatsApp + lo que Brain OS de Jelou ejecuta por debajo.</span></div>';
+  setStatus('en línea');
+  nextBtn.disabled = false;
+  nextLabel.textContent = '▶ Siguiente paso';
+}
+
+function reset() {
+  // El botón ↺ reinicia en sitio, no vuelve a la portada
+  resetDemoState();
+}
+
+function backToCover() {
+  // La flecha ← del header sí vuelve a la portada
+  document.getElementById('app').classList.remove('visible');
+  document.getElementById('cover').classList.remove('hidden');
+  closeFlow();
+}
+
+function toggleContext() {
+  const panel = document.getElementById('contextPanel');
+  const toggle = document.getElementById('contextToggle');
+  const isCollapsed = panel.classList.toggle('collapsed');
+  // Cuando el panel está colapsado, el botón flotante ⚡ debe estar visible
+  // Cuando el panel está abierto, el botón flotante se oculta
+  if (isCollapsed) {
+    toggle.classList.add('visible');
+  } else {
+    toggle.classList.remove('visible');
+  }
+}
+
+function openFlow() {
+  document.getElementById('flowModal').classList.add('visible');
+}
+function closeFlow() {
+  document.getElementById('flowModal').classList.remove('visible');
+}
+function submitFlow() {
+  closeFlow();
+  // Add a sent bubble confirming the flow submission
+  const time = '14:36';
+  addBubble('✅ Pedido confirmado · pago con PayPhone', 'sent', time);
+}
+
+// Init
+renderStepIndicator();
+</script>
+
+</body>
+</html>
